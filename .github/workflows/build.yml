@@ -27,6 +27,7 @@ jobs:
       run: |
         pyinstaller --onefile --windowed `
           --name="地质灾害监测预警系统" `
+          --add-data="desktop_app;desktop_app" `
           --add-data="desktop_app/assets;assets" `
           --add-data="core;core" `
           --add-data="tests;tests" `
@@ -40,6 +41,12 @@ jobs:
           --hidden-import=pandas `
           --hidden-import=matplotlib `
           --hidden-import=docx `
+          --hidden-import=desktop_app `
+          --hidden-import=desktop_app.widgets `
+          --hidden-import=desktop_app.utils `
+          --hidden-import=core `
+          --hidden-import=core.models `
+          --hidden-import=core.spatial `
           desktop_app/main.py
         
     - name: Upload EXE artifact
