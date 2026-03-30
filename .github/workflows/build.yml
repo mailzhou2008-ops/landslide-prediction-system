@@ -22,25 +22,47 @@ jobs:
       run: |
         python -m pip install --upgrade pip
         pip install -r requirements.txt
+        pip install pyinstaller
         
     - name: Build EXE with PyInstaller
       run: |
-        pyinstaller --onefile --windowed `
-          --name="地质灾害监测预警系统" `
+        pyinstaller --onedir --windowed `
+          --name="LandslidePrediction" `
           --add-data="desktop_app;desktop_app" `
           --add-data="desktop_app/assets;assets" `
           --add-data="core;core" `
           --add-data="tests;tests" `
           --add-data="examples;examples" `
           --add-data="docs;docs" `
-          --hidden-import=PyQt5 `
+          --collect-all matplotlib `
+          --collect-all torch `
+          --collect-all torchvision `
+          --collect-all scipy `
+          --collect-all sklearn `
+          --collect-all pandas `
+          --collect-all numpy `
+          --collect-all PyQt5 `
+          --collect-all docx `
+          --hidden-import=matplotlib.pyplot `
+          --hidden-import=matplotlib.backends.backend_qt5agg `
+          --hidden-import=matplotlib.backends.backend_qt5 `
           --hidden-import=torch `
+          --hidden-import=torch.nn `
+          --hidden-import=torch.utils.data `
           --hidden-import=scipy `
+          --hidden-import=scipy.stats `
+          --hidden-import=scipy.optimize `
           --hidden-import=sklearn `
+          --hidden-import=sklearn.ensemble `
+          --hidden-import=sklearn.model_selection `
+          --hidden-import=sklearn.preprocessing `
+          --hidden-import=sklearn.metrics `
           --hidden-import=numpy `
           --hidden-import=pandas `
-          --hidden-import=matplotlib `
-          --hidden-import=docx `
+          --hidden-import=PyQt5 `
+          --hidden-import=PyQt5.QtWidgets `
+          --hidden-import=PyQt5.QtCore `
+          --hidden-import=PyQt5.QtGui `
           --hidden-import=desktop_app `
           --hidden-import=desktop_app.widgets `
           --hidden-import=desktop_app.utils `
@@ -49,16 +71,22 @@ jobs:
           --hidden-import=core.spatial `
           desktop_app/main.py
         
+    - name: Rename and package
+      run: |
+        cd dist
+        Rename-Item -Path "LandslidePrediction" -NewName "地质灾害监测预警系统"
+        Compress-Archive -Path "地质灾害监测预警系统" -DestinationPath "地质灾害监测预警系统-Windows.zip"
+        
     - name: Upload EXE artifact
       uses: actions/upload-artifact@v4
       with:
         name: 地质灾害监测预警系统-Windows
-        path: dist/地质灾害监测预警系统.exe
+        path: dist/地质灾害监测预警系统-Windows.zip
         
     - name: Create Release
       if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/')
       uses: softprops/action-gh-release@v1
       with:
-        files: dist/地质灾害监测预警系统.exe
+        files: dist/地质灾害监测预警系统-Windows.zip
       env:
         GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
