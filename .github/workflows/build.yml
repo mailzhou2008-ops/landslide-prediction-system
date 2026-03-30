@@ -22,6 +22,7 @@ jobs:
       run: |
         python -m pip install --upgrade pip
         pip install -r requirements.txt
+        pip install pyinstaller
         
     - name: Build EXE with PyInstaller
       run: |
@@ -33,20 +34,44 @@ jobs:
           --add-data="tests;tests" `
           --add-data="examples;examples" `
           --add-data="docs;docs" `
-          --hidden-import=PyQt5 `
-          --hidden-import=torch `
-          --hidden-import=scipy `
-          --hidden-import=sklearn `
-          --hidden-import=numpy `
-          --hidden-import=pandas `
-          --hidden-import=matplotlib `
+          --collect-all matplotlib `
+          --collect-all PyQt5 `
+          --collect-all sklearn `
+          --collect-all scipy `
+          --collect-all pandas `
+          --collect-all torch `
+          --collect-all numpy `
+          --hidden-import=matplotlib.backends.backend_qt5agg `
+          --hidden-import=matplotlib.backends.backend_qt5 `
+          --hidden-import=matplotlib.pyplot `
+          --hidden-import=matplotlib.figure `
+          --hidden-import=matplotlib.backend_bases `
+          --hidden-import=PyQt5.QtCore `
+          --hidden-import=PyQt5.QtGui `
+          --hidden-import=PyQt5.QtWidgets `
+          --hidden-import=PyQt5.QtSvg `
+          --hidden-import=PyQt5.sip `
+          --hidden-import=sklearn.utils._typedefs `
+          --hidden-import=sklearn.neighbors._partition_nodes `
+          --hidden-import=sklearn.tree._utils `
+          --hidden-import=scipy.stats `
+          --hidden-import=scipy.sparse `
+          --hidden-import=scipy.optimize `
+          --hidden-import=scipy.linalg `
+          --hidden-import=pandas._libs.tslibs.base `
+          --hidden-import=pandas.plotting `
           --hidden-import=docx `
+          --hidden-import=docx.shared `
+          --hidden-import=docx.enum `
+          --hidden-import=openpyxl `
+          --hidden-import=core `
+          --hidden-import=core.models `
+          --hidden-import=core.models.neural_network `
+          --hidden-import=core.models.random_forest `
+          --hidden-import=core.spatial `
           --hidden-import=desktop_app `
           --hidden-import=desktop_app.widgets `
           --hidden-import=desktop_app.utils `
-          --hidden-import=core `
-          --hidden-import=core.models `
-          --hidden-import=core.spatial `
           desktop_app/main.py
         
     - name: Upload EXE artifact
