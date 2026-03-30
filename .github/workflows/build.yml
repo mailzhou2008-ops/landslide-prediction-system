@@ -1,3 +1,5 @@
+机器人1903620175: 03-30 11:59:48
+```yaml
 name: Build Windows EXE
 
 on:
@@ -10,80 +12,130 @@ jobs:
     runs-on: windows-latest
     
     steps:
-    - name: Checkout code
+    name: Checkout code
       uses: actions/checkout@v4
       
-    - name: Set up Python
+    name: Set up Python
       uses: actions/setup-python@v5
       with:
         python-version: '3.10'
         
-    - name: Install dependencies
+    name: Install dependencies
       run: |
         python -m pip install --upgrade pip
         pip install -r requirements.txt
         pip install pyinstaller
         
-    - name: Build EXE with PyInstaller
+    name: Build EXE with PyInstaller
       run: |
-        pyinstaller --onefile --windowed `
-          --name="地质灾害监测预警系统" `
-          --add-data="desktop_app;desktop_app" `
-          --add-data="desktop_app/assets;assets" `
-          --add-data="core;core" `
-          --add-data="tests;tests" `
-          --add-data="examples;examples" `
-          --add-data="docs;docs" `
-          --collect-all matplotlib `
-          --collect-all PyQt5 `
-          --collect-all sklearn `
-          --collect-all scipy `
-          --collect-all pandas `
-          --collect-all torch `
-          --collect-all numpy `
-          --hidden-import=matplotlib.backends.backend_qt5agg `
-          --hidden-import=matplotlib.backends.backend_qt5 `
-          --hidden-import=matplotlib.pyplot `
-          --hidden-import=matplotlib.figure `
-          --hidden-import=matplotlib.backend_bases `
-          --hidden-import=PyQt5.QtCore `
-          --hidden-import=PyQt5.QtGui `
-          --hidden-import=PyQt5.QtWidgets `
-          --hidden-import=PyQt5.QtSvg `
-          --hidden-import=PyQt5.sip `
-          --hidden-import=sklearn.utils._typedefs `
-          --hidden-import=sklearn.neighbors._partition_nodes `
-          --hidden-import=sklearn.tree._utils `
-          --hidden-import=scipy.stats `
-          --hidden-import=scipy.sparse `
-          --hidden-import=scipy.optimize `
-          --hidden-import=scipy.linalg `
-          --hidden-import=pandas._libs.tslibs.base `
-          --hidden-import=pandas.plotting `
-          --hidden-import=docx `
-          --hidden-import=docx.shared `
-          --hidden-import=docx.enum `
-          --hidden-import=openpyxl `
-          --hidden-import=core `
-          --hidden-import=core.models `
-          --hidden-import=core.models.neural_network `
-          --hidden-import=core.models.random_forest `
-          --hidden-import=core.spatial `
-          --hidden-import=desktop_app `
-          --hidden-import=desktop_app.widgets `
-          --hidden-import=desktop_app.utils `
+        pyinstaller --onedir --windowed `
+          -name="LandslidePrediction" `
+          -add-data="desktop_app;desktop_app" `
+          -add-data="desktop_app/assets;assets" `
+          -add-data="core;core" `
+          -add-data="tests;tests" `
+          -add-data="examples;examples" `
+          -add-data="docs;docs" `
+          -collect-all matplotlib `
+          -collect-all PyQt5 `
+          -collect-all sklearn `
+          -collect-all scipy `
+          -collect-all pandas `
+          -collect-all torch `
+          -collect-all numpy `
+          -collect-binaries torch `
+          -collect-data torch `
+          -collect-data matplotlib `
+          -collect-data sklearn `
+          -collect-submodules torch `
+          -collect-submodules torchvision `
+          -copy-metadata torch `
+          -copy-metadata numpy `
+          -copy-metadata scipy `
+          -copy-metadata sklearn `
+          -copy-metadata pandas `
+          -copy-metadata matplotlib `
+          -copy-metadata PyQt5 `
+          -paths "C:\\hostedtoolcache\\windows\\Python\\3.10.11\\x64\\Lib\\site-packages\\torch\\lib" `
+          -hidden-import=matplotlib.backends.backend_qt5agg `
+          -hidden-import=matplotlib.backends.backend_qt5 `
+          -hidden-import=matplotlib.pyplot `
+          -hidden-import=matplotlib.figure `
+          -hidden-import=matplotlib.backend_bases `
+          -hidden-import=PyQt5.QtCore `
+          -hidden-import=PyQt5.QtGui `
+          -hidden-import=PyQt5.QtWidgets `
+          -hidden-import=PyQt5.QtSvg `
+          -hidden-import=PyQt5.sip `
+          -hidden-import=sklearn.utils._typedefs `
+          -hidden-import=sklearn.neighbors._partition_nodes `
+          -hidden-import=sklearn.tree._utils `
+          -hidden-import=scipy.stats `
+          -hidden-import=scipy.sparse `
+          -hidden-import=scipy.optimize `
+          -hidden-import=scipy.linalg `
+          -hidden-import=pandas._libs.tslibs.base `
+          -hidden-import=pandas.plotting `
+          -hidden-import=docx `
+          -hidden-import=docx.shared `
+          -hidden-import=docx.enum `
+          -hidden-import=openpyxl `
+          -hidden-import=core `
+          -hidden-import=core.models `
+          -hidden-import=core.models.neural_network `
+          -hidden-import=core.models.random_forest `
+          -hidden-import=core.spatial `
+          -hidden-import=desktop_app `
+          -hidden-import=desktop_app.widgets `
+          -hidden-import=desktop_app.utils `
+          -hidden-import=torch `
+          -hidden-import=torch.nn `
+          -hidden-import=torch.optim `
+          -hidden-import=torch.utils `
+          -hidden-import=torch.jit `
+          -hidden-import=torch.cuda `
+          -hidden-import=torch.backends `
+          -hidden-import=torch.backends.cpu `
+          -hidden-import=torch.backends.cuda `
+          -hidden-import=torch.backends.mps `
+          -hidden-import=torch._C `
+          -hidden-import=torch._C._nn `
+          -hidden-import=torch._C._jit `
+          -hidden-import=torchvision `
+          -hidden-import=torchvision.transforms `
+          -hidden-import=torchvision.models `
+          -hidden-import=numpy.core._dtype_ctypes `
+          -hidden-import=numpy.core._multiarray_umath `
+          -hidden-import=scipy.special._ufuncs_cxx `
+          -hidden-import=scipy.special._ufuncs `
+          -hidden-import=sklearn.metrics `
+          -hidden-import=sklearn.metrics.pairwise `
+          -hidden-import=sklearn.preprocessing `
+          -hidden-import=sklearn.model_selection `
+          -hidden-import=sklearn.ensemble `
+          -hidden-import=sklearn.neighbors `
+          -hidden-import=sklearn.tree `
+          -hidden-import=sklearn.utils._heap `
+          -hidden-import=sklearn.utils._sorting `
+          -hidden-import=sklearn.utils._vector_sentinel `
+          -hidden-import=sklearn.utils.sparsefuncs_fast `
           desktop_app/main.py
         
-    - name: Upload EXE artifact
+    name: Rename output folder
+      run: |
+        Rename-Item -Path "dist/LandslidePrediction" -NewName "dist/地质灾害监测预警系统"
+        
+    name: Upload EXE artifact
       uses: actions/upload-artifact@v4
       with:
         name: 地质灾害监测预警系统-Windows
-        path: dist/地质灾害监测预警系统.exe
+        path: dist/地质灾害监测预警系统/
         
-    - name: Create Release
+    name: Create Release
       if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/')
-      uses: softprops/action-gh-release@v1
+uses: softprops/action-gh-release@v1
       with:
-        files: dist/地质灾害监测预警系统.exe
+        files: dist/地质灾害监测预警系统/**
       env:
         GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
